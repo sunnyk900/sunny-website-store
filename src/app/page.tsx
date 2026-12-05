@@ -121,7 +121,10 @@ export default function Home() {
   const [cart, setCart] = useState<string[]>([]);
 
   return (
-    <main className="min-h-screen bg-black text-white">
+      <main className="relative isolate min-h-screen bg-black text-white">
+      <div className="magic-bg" aria-hidden="true">
+        <span className="magic-shine" />
+      </div>
       <header className="sticky top-0 z-50 border-b border-yellow-700/40 bg-black/95 px-5 py-5">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <a href="#" className="flex items-center gap-3">
