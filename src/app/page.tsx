@@ -122,18 +122,18 @@ export default function Home() {
             <a href="#contact" onClick={() => setMenuOpen(false)} className={menuItem}>
               Contact Us
             </a>
-            <button onClick={soon} className={menuItem}>
-              Customer Login
-            </button>
-            <button onClick={soon} className={menuItem}>
-              Create Account
-            </button>
-            <button onClick={soon} className={menuItem}>
-              Track My Orders
-            </button>
-            <button onClick={soon} className={menuItem}>
-              Admin Login
-            </button>
+          <a href="/login" className={menuItem}>
+  Customer Login
+</a>
+<a href="/register" className={menuItem}>
+  Create Account
+</a>
+<a href="/orders" className={menuItem}>
+  Track My Orders
+</a>
+<a href="/admin" className={menuItem}>
+  Admin Login
+</a>
           </nav>
         )}
       </header>
