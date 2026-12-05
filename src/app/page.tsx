@@ -121,10 +121,11 @@ export default function Home() {
   const [cart, setCart] = useState<string[]>([]);
 
   return (
-      <main className="relative isolate min-h-screen bg-black text-white">
+    <main className="relative isolate min-h-screen bg-black text-white">
       <div className="magic-bg" aria-hidden="true">
         <span className="magic-shine" />
       </div>
+
       <header className="sticky top-0 z-50 border-b border-yellow-700/40 bg-black/95 px-5 py-5">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <a href="#" className="flex items-center gap-3">
@@ -167,54 +168,54 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="store" className="mx-auto max-w-7xl px-5 py-12">
-        <div className="mb-10 text-center">
-          <p className="mb-3 text-sm tracking-[0.4em] text-yellow-500">
+      <section id="store" className="mx-auto max-w-7xl px-3 py-10">
+        <div className="mb-8 text-center">
+          <p className="mb-2 text-xs tracking-[0.4em] text-yellow-500">
             OUR COLLECTION
           </p>
-          <h2 className="gold-text text-4xl font-bold">Premium Websites</h2>
-          <p className="mt-3 text-gray-400">
+          <h2 className="gold-text text-3xl font-bold">Premium Websites</h2>
+          <p className="mt-2 text-sm text-gray-400">
             Explore all 9 websites and view their live demos.
           </p>
         </div>
 
-        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
           {websites.map((site) => (
             <article
               key={site.url}
-              className="gold-glow overflow-hidden rounded-2xl border border-yellow-700/50 bg-gradient-to-b from-zinc-900 to-black transition duration-300 hover:-translate-y-2 hover:border-yellow-300"
+              className="gold-glow overflow-hidden rounded-xl border border-yellow-700/50 bg-gradient-to-b from-zinc-900 to-black transition duration-300 hover:-translate-y-1 hover:border-yellow-300"
             >
-              <div className="flex h-44 items-center justify-center bg-gradient-to-br from-yellow-900/40 via-black to-zinc-900">
-                <span className="gold-text text-6xl font-black">S</span>
+              <div className="flex h-24 items-center justify-center bg-gradient-to-br from-yellow-900/40 via-black to-zinc-900">
+                <span className="gold-text text-4xl font-black">S</span>
               </div>
 
-              <div className="p-6">
-                <span className="rounded-full border border-yellow-700 px-3 py-1 text-xs text-yellow-300">
+              <div className="p-3">
+                <span className="rounded-full border border-yellow-700 px-2 py-0.5 text-[10px] text-yellow-300">
                   {site.category}
                 </span>
 
-                <h3 className="mt-4 min-h-14 text-xl font-bold text-yellow-100">
+                <h3 className="mt-2 min-h-10 text-sm font-bold leading-tight text-yellow-100">
                   {site.name}
                 </h3>
 
-                <div className="my-5 flex items-center gap-3">
-                  <span className="text-2xl font-bold text-yellow-300">
+                <div className="my-3 flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="text-lg font-bold text-yellow-300">
                     {site.price}
                   </span>
-                  <span className="text-gray-500 line-through">
+                  <span className="text-xs text-gray-500 line-through">
                     {site.oldPrice}
                   </span>
-                  <span className="ml-auto rounded bg-red-700 px-2 py-1 text-xs font-bold">
+                  <span className="rounded bg-red-700 px-1.5 py-0.5 text-[10px] font-bold">
                     50% OFF
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="flex flex-col gap-2">
                   <a
                     href={site.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-yellow-500 py-3 text-center text-sm font-bold text-yellow-300 hover:bg-yellow-500/10"
+                    className="rounded-md border border-yellow-500 py-2 text-center text-xs font-bold text-yellow-300 hover:bg-yellow-500/10"
                   >
                     Live Demo ↗
                   </a>
@@ -227,20 +228,20 @@ export default function Home() {
                           : [...current, site.url]
                       )
                     }
-                    className="rounded-lg bg-gradient-to-r from-yellow-600 to-yellow-300 py-3 text-sm font-bold text-black hover:brightness-110"
+                    className="rounded-md bg-gradient-to-r from-yellow-600 to-yellow-300 py-2 text-xs font-bold text-black hover:brightness-110"
                   >
                     {cart.includes(site.url) ? "Added ✓" : "Add to Cart"}
                   </button>
-                </div>
 
-                <button
-                  onClick={() =>
-                    alert("Checkout and payment setup will be added next.")
-                  }
-                  className="mt-3 w-full rounded-lg border border-yellow-600 py-3 font-bold text-yellow-300 hover:bg-yellow-500/10"
-                >
-                  Buy Now →
-                </button>
+                  <button
+                    onClick={() =>
+                      alert("Checkout and payment setup will be added next.")
+                    }
+                    className="rounded-md border border-yellow-600 py-2 text-xs font-bold text-yellow-300 hover:bg-yellow-500/10"
+                  >
+                    Buy Now →
+                  </button>
+                </div>
               </div>
             </article>
           ))}
@@ -299,13 +300,13 @@ export default function Home() {
         </div>
       </footer>
 
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col items-center gap-3">
+      <div className="fixed bottom-4 right-4 z-50 flex flex-col items-center gap-2.5">
         <a
           href="https://www.instagram.com/sunnyk900._/"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Instagram"
-          className="flex h-14 w-14 items-center justify-center rounded-full border border-yellow-500/60 bg-zinc-950 text-yellow-300 transition hover:scale-110"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-yellow-500/60 bg-zinc-950 text-yellow-300 transition hover:scale-110 [&_svg]:h-5 [&_svg]:w-5"
         >
           <InstagramIcon />
         </a>
@@ -314,7 +315,7 @@ export default function Home() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="WhatsApp"
-          className="gold-glow flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-yellow-600 via-yellow-300 to-yellow-500 text-black transition hover:scale-110"
+          className="gold-glow flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-yellow-600 via-yellow-300 to-yellow-500 text-black transition hover:scale-110 [&_svg]:h-6 [&_svg]:w-6"
         >
           <WhatsAppIcon />
         </a>
