@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -69,6 +68,56 @@ const websites = [
   },
 ];
 
+const iconProps = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.7,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  className: "h-6 w-6",
+};
+
+function WhatsAppIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      <g transform="translate(6.6 6.6) scale(0.4)">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </g>
+    </svg>
+  );
+}
+
+function TelegramIcon() {
+  return (
+    <svg {...iconProps}>
+      <line x1="22" y1="2" x2="11" y2="13" />
+      <polygon points="22 2 15 22 11 13 2 9 22 2" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg {...iconProps}>
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <circle cx="12" cy="12" r="4" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
+
+function GoldRing({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="gold-glow flex h-14 w-14 shrink-0 rounded-full bg-gradient-to-br from-yellow-700 via-yellow-300 to-yellow-600 p-[2px]">
+      <span className="flex h-full w-full items-center justify-center rounded-full bg-zinc-950 text-yellow-300">
+        {children}
+      </span>
+    </span>
+  );
+}
+
 export default function Home() {
   const [cart, setCart] = useState<string[]>([]);
 
@@ -121,9 +170,7 @@ export default function Home() {
           <p className="mb-3 text-sm tracking-[0.4em] text-yellow-500">
             OUR COLLECTION
           </p>
-          <h2 className="gold-text text-4xl font-bold">
-            Premium Websites
-          </h2>
+          <h2 className="gold-text text-4xl font-bold">Premium Websites</h2>
           <p className="mt-3 text-gray-400">
             Explore all 9 websites and view their live demos.
           </p>
@@ -198,66 +245,58 @@ export default function Home() {
         </div>
       </section>
 
+      <footer className="mt-16 border-t border-yellow-500/50 bg-gradient-to-b from-zinc-900 to-black px-5 py-12 text-center">
+        <h2 className="text-3xl font-bold text-yellow-400">
+          SUNNY WEBSITE STORE 👑
+        </h2>
 
-      
-<footer className="mt-16 border-t border-yellow-500/50 bg-gradient-to-b from-zinc-900 to-black px-5 py-12 text-center">
+        <p className="mt-3 text-yellow-100">
+          Premium Websites. Golden Experience.
+        </p>
 
-  <h2 className="text-3xl font-bold text-yellow-400">
-    SUNNY WEBSITE STORE 👑
-  </h2>
+        <div className="mx-auto mt-8 flex max-w-xs flex-col gap-5 text-left">
+          <a
+            href="https://wa.me/919005010049"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 text-yellow-300 transition hover:text-yellow-100"
+          >
+            <GoldRing>
+              <WhatsAppIcon />
+            </GoldRing>
+            <span>WhatsApp: +91 90050 10049</span>
+          </a>
 
-  <p className="mt-3 text-yellow-100">
-    Premium Websites. Golden Experience.
-  </p>
+          <a
+            href="https://t.me/sunnyk900sk"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 text-yellow-300 transition hover:text-yellow-100"
+          >
+            <GoldRing>
+              <TelegramIcon />
+            </GoldRing>
+            <span>Telegram: @sunnyk900sk</span>
+          </a>
 
-  <div className="mx-auto mt-8 flex max-w-xs flex-col gap-4">
+          <a
+            href="https://www.instagram.com/sunnyk900._/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 text-yellow-300 transition hover:text-yellow-100"
+          >
+            <GoldRing>
+              <InstagramIcon />
+            </GoldRing>
+            <span>Instagram: @sunnyk900._</span>
+          </a>
+        </div>
 
-    <a
-      href="https://wa.me/919005010049"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="rounded-xl border border-yellow-500 p-4 text-yellow-300 transition hover:bg-yellow-500/10"
-    >
-      <div className="text-3xl">🟢</div>
-      <h3 className="mt-2 font-bold">WhatsApp</h3>
-      <p className="text-sm">9005010049</p>
-    </a>
-
-    <a
-      href="https://t.me/sunnyk900sk"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="rounded-xl border border-yellow-500 p-4 text-yellow-300 transition hover:bg-yellow-500/10"
-    >
-      <div className="text-3xl">✈️</div>
-      <h3 className="mt-2 font-bold">Telegram</h3>
-      <p className="text-sm">Business</p>
-    </a>
-
-    <a
-      href="https://www.instagram.com/sunnyk900._/"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="rounded-xl border border-yellow-500 p-4 text-yellow-300 transition hover:bg-yellow-500/10"
-    >
-      <div className="text-3xl">📸</div>
-      <h3 className="mt-2 font-bold">Instagram</h3>
-      <p className="text-sm">@sunnyk900._</p>
-    </a>
-
-  </div>
-
-  <div className="mt-10 border-t border-yellow-500/30 pt-5 text-sm text-gray-400">
-    © 2026 SUNNY WEBSITE STORE
-    <p className="mt-2">All Rights Reserved.</p>
-  </div>
-
-</footer>
-      
-      
+        <div className="mt-10 border-t border-yellow-500/30 pt-5 text-sm text-gray-400">
+          © 2026 SUNNY WEBSITE STORE
+          <p className="mt-2">All Rights Reserved.</p>
+        </div>
+      </footer>
     </main>
   );
 }
-
-
-
