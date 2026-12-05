@@ -600,4 +600,17 @@ export default function AdminPage() {
                       Upload & Deliver
                     </button>
                     {o.status === "delivered" && (
-                      <button onClick={() => c
+                      <button onClick={() => copyLink(o)} className={btnLine}>
+Copy Download Link
+</button>
+)}
+</div>
+</div>
+)}
+</div>
+))}
+</section>
+)}
+</main>
+);
+}
