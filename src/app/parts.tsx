@@ -107,15 +107,18 @@ export function Footer({
           <div>
             <h4 className={footHead}>Account</h4>
             <ul className="mt-5 flex flex-col gap-4">
-              {["Customer Login", "Create Account", "Track My Orders", "Admin Login"].map(
-                (t) => (
-                  <li key={t}>
-                    <button onClick={onSoon} className={footLink}>
-                      {t}
-                    </button>
-                  </li>
-                )
-              )}
+    {[
+  ["Customer Login", "/login"],
+  ["Create Account", "/register"],
+  ["Track My Orders", "/orders"],
+  ["Admin Login", "/admin"],
+].map(([t, href]) => (
+  <li key={t}>
+    <a href={href} className={footLink}>
+      {t}
+    </a>
+  </li>
+))}
             </ul>
             <p className="mt-8 text-lg text-yellow-200">WhatsApp: +91 {WA.slice(2)}</p>
             <p className="mt-3 text-lg text-yellow-200">Instagram: @sunnyk900._</p>
