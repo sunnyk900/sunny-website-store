@@ -212,7 +212,7 @@ export default function Home() {
   <div className="mx-auto mt-8 grid max-w-xl gap-4 sm:grid-cols-3">
 
     <a
-      href="https://wa.me/9005010049"
+      href="https://wa.me/+919005010049"
       target="_blank"
       rel="noopener noreferrer"
       className="rounded-xl border border-yellow-500 p-4 text-yellow-300 hover:bg-yellow-500/10"
