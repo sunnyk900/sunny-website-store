@@ -10,6 +10,7 @@ type Site = {
   desc: string;
   price: number;
   oldPrice: number;
+  light?: boolean;
 };
 
 const WA = "919005010049";
@@ -19,30 +20,30 @@ const IG = "https://www.instagram.com/sunnyk900._/";
 const sites: Site[] = [
   {
     id: 1,
+    name: "Modern Trendy Website Design",
+    url: "https://modern-trendy-website-design.vercel.app/",
+    category: "E-commerce",
+    desc: "Luxury black and gold fashion store website for men’s and women’s collections.",
+    price: 5999,
+    oldPrice: 11999,
+  },
+  {
+    id: 2,
     name: "Sunny Web Services",
     url: "https://sunny-web-services.vercel.app/",
     category: "Business",
     desc: "Premium black and gold website for a web design and development business.",
-    price: 5900,
-    oldPrice: 9000,
+    price: 4999,
+    oldPrice: 9999,
   },
   {
-    id: 2,
+    id: 3,
     name: "Sunny Social Growth",
     url: "https://sunny-social-growth.vercel.app/",
     category: "Agency",
     desc: "Luxury website for a social media growth and promotion agency.",
-    price: 6100,
-    oldPrice: 12099,
-  },
-  {
-    id: 3,
-    name: "Modern Trendy Website Design",
-    url: "https://modern-trendy-website-design.vercel.app/",
-    category: "E-commerce",
-    desc: "Luxury black and gold fashion store website for men's and women's collections.",
-    price: 10399,
-    oldPrice: 21799,
+    price: 3999,
+    oldPrice: 7999,
   },
   {
     id: 4,
@@ -52,6 +53,7 @@ const sites: Site[] = [
     desc: "Clean and professional website that helps a business get online fast.",
     price: 8099,
     oldPrice: 20099,
+    light: true,
   },
   {
     id: 5,
@@ -61,6 +63,7 @@ const sites: Site[] = [
     desc: "Modern personal website with a clean layout and strong first impression.",
     price: 7009,
     oldPrice: 15900,
+    light: true,
   },
   {
     id: 6,
@@ -70,6 +73,7 @@ const sites: Site[] = [
     desc: "Warm and modern website for a coffee shop and cafe.",
     price: 2500,
     oldPrice: 6699,
+    light: true,
   },
   {
     id: 7,
@@ -88,6 +92,7 @@ const sites: Site[] = [
     desc: "Stylish fashion website for a clothing and apparel brand.",
     price: 3019,
     oldPrice: 6099,
+    light: true,
   },
   {
     id: 9,
@@ -97,6 +102,7 @@ const sites: Site[] = [
     desc: "Simple and affordable business website, ready to launch.",
     price: 2099,
     oldPrice: 4599,
+    light: true,
   },
 ];
 
@@ -215,6 +221,7 @@ function Icon({
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
+      aria-hidden="true"
     >
       {paths[name]}
     </svg>
@@ -224,7 +231,7 @@ function Icon({
 function Logo() {
   return (
     <a href="#top" className="flex items-center gap-3">
-      <span className="font-display flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-yellow-200 via-yellow-500 to-yellow-700 text-2xl font-bold text-zinc-900 shadow-[0_0_24px_rgba(212,175,55,0.35)]">
+      <span className="logo-shine font-display flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-yellow-200 via-yellow-500 to-yellow-700 text-2xl font-bold text-zinc-900 shadow-[0_0_24px_rgba(212,175,55,0.35)]">
         S
       </span>
       <span className="leading-none">
@@ -239,7 +246,7 @@ function Logo() {
   );
 }
 
-function Preview({ url }: { url: string }) {
+function Preview({ url, light }: { url: string; light?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.28);
 
@@ -254,7 +261,7 @@ function Preview({ url }: { url: string }) {
   return (
     <div
       ref={box}
-      className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-yellow-900/40 via-black to-zinc-900"
+      className={`pv relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-yellow-900/40 via-black to-zinc-900${light ? " lt" : ""}`}
     >
       <span className="font-display absolute inset-0 flex items-center justify-center text-7xl text-yellow-600/40">
         S
@@ -275,6 +282,7 @@ function Preview({ url }: { url: string }) {
     </div>
   );
 }
+
 export default function Home() {
   const [cart, setCart] = useState<number[]>([]);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -438,11 +446,9 @@ export default function Home() {
                   onChange={(e) => setF({ ...f, cat: e.target.value })}
                   className={`${field} appearance-none`}
                 >
-                  <option value="All" className="bg-zinc-900">
-                    All categories
-                  </option>
+                  <option value="All">All categories</option>
                   {categories.map((c) => (
-                    <option key={c} value={c} className="bg-zinc-900">
+                    <option key={c} value={c}>
                       {c}
                     </option>
                   ))}
@@ -462,18 +468,10 @@ export default function Home() {
                   onChange={(e) => setF({ ...f, sort: e.target.value })}
                   className={`${field} appearance-none`}
                 >
-                  <option value="featured" className="bg-zinc-900">
-                    Featured
-                  </option>
-                  <option value="low" className="bg-zinc-900">
-                    Price: Low to High
-                  </option>
-                  <option value="high" className="bg-zinc-900">
-                    Price: High to Low
-                  </option>
-                  <option value="off" className="bg-zinc-900">
-                    Biggest discount
-                  </option>
+                  <option value="featured">Featured</option>
+                  <option value="low">Price: Low to High</option>
+                  <option value="high">Price: High to Low</option>
+                  <option value="off">Biggest discount</option>
                 </select>
                 <Icon
                   name="chev"
@@ -542,8 +540,8 @@ export default function Home() {
                 className="overflow-hidden rounded-3xl border border-yellow-700/30 bg-gradient-to-b from-zinc-900/80 to-black shadow-[0_0_40px_rgba(212,175,55,0.07)]"
               >
                 <div className="relative">
-                  <Preview url={s.url} />
-                  <div className="absolute left-3 top-3 flex gap-2">
+                  <Preview url={s.url} light={s.light} />
+                  <div className="absolute left-3 top-3 z-[3] flex gap-2">
                     <span className="rounded-full border border-yellow-600/60 bg-black/70 px-3 py-1 text-xs text-yellow-200 backdrop-blur">
                       {s.category}
                     </span>
@@ -583,235 +581,5 @@ export default function Home() {
                   <div className="mt-4 grid grid-cols-2 gap-3">
                     <button
                       onClick={() => toggleCart(s.id)}
-                      className="flex h-12 items-center justify-center gap-2 rounded-full border border-yellow-700/60 text-sm font-semibold text-yellow-100 transition hover:bg-yellow-500/10"
-                    >
-                      <Icon name={inCart ? "check" : "bag"} />
-                      {inCart ? "In Cart" : "Add to Cart"}
-                    </button>
-                    <button
-                      onClick={() => buy(s)}
-                      className="flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-200 text-sm font-semibold text-black transition hover:brightness-110"
-                    >
-                      <Icon name="zap" /> Buy Now
-                    </button>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-            <footer
-        id="contact"
-        className="border-t border-yellow-700/20 bg-black/40 px-5 py-12"
-      >
-        <div className="mx-auto max-w-6xl">
-          <Logo />
-          <p className="mt-5 max-w-sm text-zinc-400">
-            Premium black and gold websites with live demos and a one-time
-            price.
-          </p>
-
-          <div className="mt-6 flex items-center gap-3">
-            <a
-              href={`https://wa.me/${WA}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              className={ring}
-            >
-              <Icon name="wa" className="h-6 w-6" />
-            </a>
-            <a
-              href={TG}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Telegram"
-              className={ring}
-            >
-              <Icon name="tg" className="h-6 w-6" />
-            </a>
-            <a
-              href={IG}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className={ring}
-            >
-              <Icon name="ig" className="h-6 w-6" />
-            </a>
-          </div>
-
-          <div className="mt-12 grid gap-10 sm:grid-cols-3">
-            <div>
-              <h4 className={footHead}>Store</h4>
-              <ul className="mt-5 space-y-4">
-                <li>
-                  <a href="#store" onClick={() => showCat("All")} className={footLink}>
-                    All Websites
-                  </a>
-                </li>
-                <li>
-                  <a href="#store" className={footLink}>
-                    Categories
-                  </a>
-                </li>
-                <li>
-                  <button onClick={() => setCartOpen(true)} className={footLink}>
-                    Shopping Cart
-                  </button>
-                </li>
-                <li>
-                  <a href="#contact" className={footLink}>
-                    Contact Us
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className={footHead}>Categories</h4>
-              <ul className="mt-5 space-y-4">
-                {categories.map((c) => (
-                  <li key={c}>
-                    <a href="#store" onClick={() => showCat(c)} className={footLink}>
-                      {c}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h4 className={footHead}>Account</h4>
-              <ul className="mt-5 space-y-4">
-                <li>
-                  <button onClick={soon} className={footLink}>
-                    Customer Login
-                  </button>
-                </li>
-                <li>
-                  <button onClick={soon} className={footLink}>
-                    Create Account
-                  </button>
-                </li>
-                <li>
-                  <button onClick={soon} className={footLink}>
-                    Track My Orders
-                  </button>
-                </li>
-                <li>
-                  <button onClick={soon} className={footLink}>
-                    Admin Login
-                  </button>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-10 space-y-2 text-lg text-yellow-200">
-            <p>WhatsApp: +91 90050 10049</p>
-            <p>Telegram: @sunnyk900sk</p>
-            <p>Instagram: @sunnyk900._</p>
-          </div>
-
-          <div className="mt-10 border-t border-yellow-700/20 pt-6 text-sm text-zinc-500">
-            © 2026 Sunny Website Store. All rights reserved.
-          </div>
-        </div>
-      </footer>
-
-      {cartOpen && (
-        <div
-          className="fixed inset-0 z-[60] flex justify-end bg-black/70"
-          onClick={() => setCartOpen(false)}
-        >
-          <aside
-            onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-full max-w-sm flex-col border-l border-yellow-700/30 bg-zinc-950 p-5"
-          >
-            <div className="flex items-center justify-between">
-              <h2 className="font-display sc text-3xl font-bold text-yellow-50">
-                Your Cart
-              </h2>
-              <button
-                onClick={() => setCartOpen(false)}
-                aria-label="Close"
-                className="text-zinc-400"
-              >
-                <Icon name="x" className="h-6 w-6" />
-              </button>
-            </div>
-
-            <div className="mt-5 flex-1 space-y-3 overflow-y-auto">
-              {cartItems.length === 0 && (
-                <p className="text-zinc-500">Your cart is empty.</p>
-              )}
-              {cartItems.map((s) => (
-                <div
-                  key={s.id}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-yellow-700/30 p-4"
-                >
-                  <div>
-                    <p className="font-semibold text-yellow-50">{s.name}</p>
-                    <p className="text-yellow-500">{inr(s.price)}</p>
-                  </div>
-                  <button
-                    onClick={() => toggleCart(s.id)}
-                    className="text-sm text-zinc-400 hover:text-red-400"
-                  >
-                    Remove
-                  </button>
-                </div>
-              ))}
-            </div>
-
-            {cartItems.length > 0 && (
-              <div className="border-t border-yellow-700/30 pt-4">
-                <div className="flex items-center justify-between text-lg">
-                  <span className="text-zinc-400">Total</span>
-                  <span className="font-display text-3xl font-bold text-yellow-500">
-                    {inr(total)}
-                  </span>
-                </div>
-                <button
-                  onClick={orderCart}
-                  className="mt-4 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-200 font-semibold text-black transition hover:brightness-110"
-                >
-                  <Icon name="wa" /> Order on WhatsApp
-                </button>
-              </div>
-            )}
-          </aside>
-        </div>
-      )}
-
-      {toast && (
-        <div className="fixed bottom-24 left-1/2 z-[70] -translate-x-1/2 rounded-full bg-white px-5 py-3 text-sm font-medium text-black shadow-lg">
-          {toast}
-        </div>
-      )}
-
-      <div className="fixed bottom-4 right-4 z-50 flex flex-col items-center gap-2.5">
-        <a
-          href={IG}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-yellow-500/60 bg-zinc-950 text-yellow-300 transition hover:scale-110"
-        >
-          <Icon name="ig" className="h-5 w-5" />
-        </a>
-        <a
-          href={`https://wa.me/${WA}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="WhatsApp"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-yellow-600 via-yellow-300 to-yellow-500 text-black shadow-[0_0_20px_rgba(212,175,55,0.4)] transition hover:scale-110"
-        >
-          <Icon name="wa" className="h-6 w-6" />
-        </a>
-      </div>
-    </main>
-  );
-}
+                      className="flex h-12 items-center justify-center gap-2 rounded-full border border-yellow-700/50 text-yellow-100 transition hover:border-yellow-400"
+                
