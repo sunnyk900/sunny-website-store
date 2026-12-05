@@ -1,20 +1,37 @@
-
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-cormorant",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+});
+
 export const metadata: Metadata = {
-  title: "SUNNY WEBSITE STORE | Premium Website Marketplace",
+  title: "Sunny Website Store",
   description:
-    "Discover and buy premium websites at SUNNY WEBSITE STORE. Explore live demos and shop online.",
+    "Premium black and gold websites with live demos and a one-time price.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0c0b09",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
       <body>{children}</body>
     </html>
   );
