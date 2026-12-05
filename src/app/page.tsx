@@ -15,14 +15,6 @@ import {
 import { Icon, Logo, Preview } from "./icons";
 import { Footer, Floating, CartDrawer } from "./parts";
 
-const TG = "sunnyk900sk";
-
-const TgIcon = ({ className = "h-5 w-5" }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="currentColor">
-    <path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.3 1.7 11.8c-1-.3-1-1 .2-1.5L20.3 3.2c.9-.3 1.6.2 1.6 1.1Z" />
-  </svg>
-);
-
 export default function Home() {
   const [cart, setCart] = useState<number[]>([]);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -63,12 +55,8 @@ export default function Home() {
     setCart((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
   const openWA = (text: string) =>
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, "_blank");
-  const openTG = (text: string) =>
-    window.open(`https://t.me/${TG}?text=${encodeURIComponent(text)}`, "_blank");
   const buy = (s: Site) =>
     openWA(`Hi, I want to buy "${s.name}" (${inr(s.price)}) from Sunny Website Store.`);
-  const buyTG = (s: Site) =>
-    openTG(`Hi, I want to buy "${s.name}" (${inr(s.price)}) from Sunny Website Store.`);
   const orderCart = () =>
     openWA(
       `Hi, I want to buy these websites:\n${cartItems
@@ -337,13 +325,6 @@ export default function Home() {
                       <Icon name="zap" /> Buy Now
                     </button>
                   </div>
-
-                  <button
-                    onClick={() => buyTG(s)}
-                    className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-full border border-sky-500/50 text-sky-300 transition hover:border-sky-400"
-                  >
-                    <TgIcon /> Order on Telegram
-                  </button>
                 </div>
               </article>
             );
@@ -353,17 +334,6 @@ export default function Home() {
 
       <Footer onCat={showCat} onCart={() => setCartOpen(true)} onSoon={soon} />
       <Floating />
-
-      <a
-        href={`https://t.me/${TG}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Telegram"
-        className="fixed bottom-[104px] right-5 z-[60] flex h-16 w-16 items-center justify-center rounded-full bg-sky-500 text-white shadow-lg"
-      >
-        <TgIcon className="h-8 w-8" />
-      </a>
-
       <CartDrawer
         open={cartOpen}
         items={cartItems}
@@ -380,4 +350,4 @@ export default function Home() {
       )}
     </main>
   );
-                  }
+}
