@@ -198,17 +198,61 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="mt-16 border-t border-yellow-800/40 px-5 py-10 text-center">
-        <h2 className="gold-text text-2xl font-bold tracking-widest">
-          SUNNY WEBSITE STORE
-        </h2>
-        <p className="mt-3 text-sm text-gray-500">
-          Premium Websites. Golden Experience.
-        </p>
-        <p className="mt-5 text-xs text-gray-600">
-          © 2026 SUNNY WEBSITE STORE
-        </p>
-      </footer>
+
+<footer className="mt-16 border-t border-yellow-500/50 bg-gradient-to-b from-zinc-900 to-black px-5 py-12 text-center">
+
+  <h2 className="text-3xl font-bold text-yellow-400">
+    SUNNY WEBSITE STORE 👑
+  </h2>
+
+  <p className="mt-3 text-yellow-100">
+    Premium Websites. Golden Experience.
+  </p>
+
+  <div className="mx-auto mt-8 grid max-w-xl gap-4 sm:grid-cols-3">
+
+    <a
+      href="https://wa.me/9005010049"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="rounded-xl border border-yellow-500 p-4 text-yellow-300 hover:bg-yellow-500/10"
+    >
+      <div className="text-4xl">🟢</div>
+      <h3 className="mt-2 font-bold">WhatsApp</h3>
+      <p>9005010049</p>
+    </a>
+
+    <a
+      href="https://www.instagram.com/sunnyk900._/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="rounded-xl border border-yellow-500 p-4 text-yellow-300 hover:bg-yellow-500/10"
+    >
+      <div className="text-4xl">📸</div>
+      <h3 className="mt-2 font-bold">Instagram</h3>
+      <p>@sunnyk900._</p>
+    </a>
+
+    <a
+      href="https://t.me/sunnyk900sk"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="rounded-xl border border-yellow-500 p-4 text-yellow-300 hover:bg-yellow-500/10"
+    >
+      <div className="text-4xl">✈️</div>
+      <h3 className="mt-2 font-bold">Telegram</h3>
+      <p>Business</p>
+    </a>
+
+  </div>
+
+  <div className="mt-10 border-t border-yellow-500/30 pt-5 text-sm text-gray-400">
+    © 2026 SUNNY WEBSITE STORE
+    <p className="mt-2">All Rights Reserved.</p>
+  </div>
+
+</footer>
+      
     </main>
   );
 }
