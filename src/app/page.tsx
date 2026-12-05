@@ -8,7 +8,7 @@ const websites = [
     name: "Sunny Web Services",
     url: "https://sunny-web-services.vercel.app/",
     category: "Business Website",
-    price: "₹499",
+    price: "₹5900",
     oldPrice: "₹999",
   },
   {
