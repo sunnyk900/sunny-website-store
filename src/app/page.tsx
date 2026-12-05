@@ -199,6 +199,7 @@ export default function Home() {
       </section>
 
 
+      
 <footer className="mt-16 border-t border-yellow-500/50 bg-gradient-to-b from-zinc-900 to-black px-5 py-12 text-center">
 
   <h2 className="text-3xl font-bold text-yellow-400">
@@ -209,39 +210,39 @@ export default function Home() {
     Premium Websites. Golden Experience.
   </p>
 
-  <div className="mx-auto mt-8 grid max-w-xl gap-4 sm:grid-cols-3">
+  <div className="mx-auto mt-8 flex max-w-xs flex-col gap-4">
 
     <a
-      href="https://wa.me/+919005010049"
+      href="https://wa.me/919005010049"
       target="_blank"
       rel="noopener noreferrer"
-      className="rounded-xl border border-yellow-500 p-4 text-yellow-300 hover:bg-yellow-500/10"
+      className="rounded-xl border border-yellow-500 p-4 text-yellow-300 transition hover:bg-yellow-500/10"
     >
-      <div className="text-4xl">🟢</div>
+      <div className="text-3xl">🟢</div>
       <h3 className="mt-2 font-bold">WhatsApp</h3>
-      <p>9005010049</p>
-    </a>
-
-    <a
-      href="https://www.instagram.com/sunnyk900._/"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="rounded-xl border border-yellow-500 p-4 text-yellow-300 hover:bg-yellow-500/10"
-    >
-      <div className="text-4xl">📸</div>
-      <h3 className="mt-2 font-bold">Instagram</h3>
-      <p>@sunnyk900._</p>
+      <p className="text-sm">9005010049</p>
     </a>
 
     <a
       href="https://t.me/sunnyk900sk"
       target="_blank"
       rel="noopener noreferrer"
-      className="rounded-xl border border-yellow-500 p-4 text-yellow-300 hover:bg-yellow-500/10"
+      className="rounded-xl border border-yellow-500 p-4 text-yellow-300 transition hover:bg-yellow-500/10"
     >
-      <div className="text-4xl">✈️</div>
+      <div className="text-3xl">✈️</div>
       <h3 className="mt-2 font-bold">Telegram</h3>
-      <p>Business</p>
+      <p className="text-sm">Business</p>
+    </a>
+
+    <a
+      href="https://www.instagram.com/sunnyk900._/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="rounded-xl border border-yellow-500 p-4 text-yellow-300 transition hover:bg-yellow-500/10"
+    >
+      <div className="text-3xl">📸</div>
+      <h3 className="mt-2 font-bold">Instagram</h3>
+      <p className="text-sm">@sunnyk900._</p>
     </a>
 
   </div>
@@ -252,6 +253,7 @@ export default function Home() {
   </div>
 
 </footer>
+      
       
     </main>
   );
