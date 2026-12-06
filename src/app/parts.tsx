@@ -230,7 +230,7 @@ export function CartDrawer({
                   onClick={onOrder}
                   className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-200 font-semibold text-black transition hover:brightness-110"
                 >
-                  <Icon name="wa" /> Order on WhatsApp
+                <Icon name="zap" /> Order karo (QR se pay)
                 </button>
               </div>
             )}
