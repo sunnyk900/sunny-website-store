@@ -5,15 +5,13 @@ export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   const id = Number(req.nextUrl.searchParams.get("order"));
-  const email = (req.nextUrl.searchParams.get("email") || "")
-    .trim()
-    .toLowerCase();
+  const token = (req.headers.get("authorization") || "").replace(
+    /^Bearer\s+/i,
+    ""
+  );
 
-  if (!id || !email) {
-    return NextResponse.json(
-      { error: "order and email required" },
-      { status: 400 }
-    );
+  if (!id || !token) {
+    return NextResponse.json({ error: "Login required" }, { status: 401 });
   }
 
   const s = createClient(
@@ -21,6 +19,12 @@ export async function GET(req: NextRequest) {
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
     { auth: { persistSession: false } }
   );
+
+  const { data: u } = await s.auth.getUser(token);
+  const email = (u.user?.email || "").toLowerCase();
+  if (!email) {
+    return NextResponse.json({ error: "Invalid login" }, { status: 401 });
+  }
 
   const { data } = await s
     .from("orders")
@@ -46,5 +50,5 @@ export async function GET(req: NextRequest) {
   if (!signed) {
     return NextResponse.json({ error: "File error" }, { status: 500 });
   }
-  return NextResponse.redirect(signed.signedUrl);
+  return NextResponse.json({ url: signed.signedUrl });
 }
