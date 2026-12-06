@@ -249,7 +249,15 @@ export default function AdminPage() {
       setMsg(link);
     }
   }
-
+  function notifyWA(o: Order) {
+    let ph = o.customer_phone.replace(/\D/g, "");
+    if (ph.length === 10) ph = "91" + ph;
+    const text = `Namaste ${o.customer_name}, aapki website ZIP ready hai. Download ke liye ye link kholo: ${window.location.origin}/orders`;
+    window.open(
+      `https://wa.me/${ph}?text=${encodeURIComponent(text)}`,
+      "_blank"
+    );
+  }
   if (!ready) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-black text-yellow-300">
@@ -598,7 +606,11 @@ export default function AdminPage() {
                       className={btnGold}
                     >
                       Upload & Deliver
-                    </button>
+                    </button>{o.status === "delivered" && (
+  <button onClick={() => notifyWA(o)} className={btnLine}>
+    WhatsApp pe batao
+  </button>
+)}
                     {o.status === "delivered" && (
                       <button onClick={() => copyLink(o)} className={btnLine}>
 Copy Download Link
