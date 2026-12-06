@@ -177,7 +177,7 @@ export default function Home() {
     setBuying({
       id: -1,
       slug: "cart",
-      name: `Cart order (${cartItems.length} websites)`,
+            name: `Cart order (${cartItems.length} ${cartItems.length === 1 ? "website" : "websites"})`,
       url: "",
       category: "Cart",
       desc: "",
