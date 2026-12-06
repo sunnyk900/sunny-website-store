@@ -14,9 +14,13 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sunny-website-store-blond.vercel.app"),
   title: "Sunny Website Store",
   description:
     "Premium black and gold websites with live demos and a one-time price.",
+  verification: {
+    google: "apXSNAUicMoZzZi7tOoR3zERyMTPfxMZn6PE1tQA5Uw",
+  },
 };
 
 export const viewport: Viewport = {
