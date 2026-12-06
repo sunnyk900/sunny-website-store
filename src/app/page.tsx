@@ -1,9 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   WA,
-  sites,
   categories,
   initialFilters,
   inr,
@@ -16,6 +15,37 @@ import { Icon, Logo, Preview } from "./icons";
 import { Footer, Floating, CartDrawer } from "./parts";
 
 export default function Home() {
+  const [sites, setSites] = useState<Site[]>([]);
+  useEffect(() => {
+    fetch("/api/products")
+      .then((r) => r.json())
+      .then((d) => {
+        const rows = (d.products || []) as Array<{
+          id: number;
+          name: string;
+          demo_url: string;
+          category: string | null;
+          description: string | null;
+          price: number;
+          original_price: number;
+          light?: boolean | null;
+        }>;
+        setSites(
+          rows.map((p) => ({
+            id: p.id,
+            name: p.name,
+            url: p.demo_url,
+            category: p.category || "Business",
+            desc: p.description || "",
+            price: Number(p.price),
+            oldPrice: Number(p.original_price) || Number(p.price),
+            light: !!p.light,
+          }))
+        );
+      })
+      .catch(() => {});
+  }, []);
+
   const [cart, setCart] = useState<number[]>([]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
@@ -38,7 +68,7 @@ export default function Home() {
     if (applied.sort === "high") r = [...r].sort((a, b) => b.price - a.price);
     if (applied.sort === "off") r = [...r].sort((a, b) => off(b) - off(a));
     return r;
-  }, [applied]);
+  }, [applied, sites]);
 
   const cartItems = sites.filter((s) => cart.includes(s.id));
   const total = cartItems.reduce((sum, s) => sum + s.price, 0);
@@ -122,18 +152,18 @@ export default function Home() {
             <a href="#contact" onClick={() => setMenuOpen(false)} className={menuItem}>
               Contact Us
             </a>
-          <a href="/login" className={menuItem}>
-  Customer Login
-</a>
-<a href="/register" className={menuItem}>
-  Create Account
-</a>
-<a href="/orders" className={menuItem}>
-  Track My Orders
-</a>
-<a href="/admin" className={menuItem}>
-  Admin Login
-</a>
+            <a href="/login" className={menuItem}>
+              Customer Login
+            </a>
+            <a href="/register" className={menuItem}>
+              Create Account
+            </a>
+            <a href="/orders" className={menuItem}>
+              Track My Orders
+            </a>
+            <a href="/admin" className={menuItem}>
+              Admin Login
+            </a>
           </nav>
         )}
       </header>
@@ -350,4 +380,4 @@ export default function Home() {
       )}
     </main>
   );
-}
+      }
