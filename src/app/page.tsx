@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { QRCodeSVG } from "qrcode.react";
+import { createClient } from "@supabase/supabase-js";
 import {
   WA,
   categories,
@@ -14,25 +16,38 @@ import {
 import { Icon, Logo, Preview } from "./icons";
 import { Footer, Floating, CartDrawer } from "./parts";
 
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+);
+
+const UPI_ID = "9005010049@ybl";
+const UPI_NAME = "Sunny Website Store";
+
+type Row = {
+  id: number;
+  slug: string;
+  name: string;
+  demo_url: string;
+  category: string | null;
+  description: string | null;
+  price: number;
+  original_price: number;
+  light?: boolean | null;
+};
+type SiteX = Site & { slug: string };
+
 export default function Home() {
-  const [sites, setSites] = useState<Site[]>([]);
+  const [sites, setSites] = useState<SiteX[]>([]);
   useEffect(() => {
     fetch("/api/products")
       .then((r) => r.json())
       .then((d) => {
-        const rows = (d.products || []) as Array<{
-          id: number;
-          name: string;
-          demo_url: string;
-          category: string | null;
-          description: string | null;
-          price: number;
-          original_price: number;
-          light?: boolean | null;
-        }>;
+        const rows = (d.products || []) as Row[];
         setSites(
           rows.map((p) => ({
             id: p.id,
+            slug: p.slug,
             name: p.name,
             url: p.demo_url,
             category: p.category || "Business",
@@ -52,6 +67,14 @@ export default function Home() {
   const [toast, setToast] = useState("");
   const [f, setF] = useState(initialFilters);
   const [applied, setApplied] = useState(initialFilters);
+
+  const [buying, setBuying] = useState<SiteX | null>(null);
+  const [bName, setBName] = useState("");
+  const [bPhone, setBPhone] = useState("");
+  const [bUtr, setBUtr] = useState("");
+  const [bBusy, setBBusy] = useState(false);
+  const [bMsg, setBMsg] = useState("");
+  const [bDone, setBDone] = useState(false);
 
   const list = useMemo(() => {
     const q = applied.q.trim().toLowerCase();
@@ -85,8 +108,53 @@ export default function Home() {
     setCart((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
   const openWA = (text: string) =>
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, "_blank");
-  const buy = (s: Site) =>
-    openWA(`Hi, I want to buy "${s.name}" (${inr(s.price)}) from Sunny Website Store.`);
+
+  const buy = async (s: SiteX) => {
+    const { data } = await supabase.auth.getSession();
+    if (!data.session) {
+      window.location.href = "/login";
+      return;
+    }
+    setBName("");
+    setBPhone("");
+    setBUtr("");
+    setBMsg("");
+    setBDone(false);
+    setBuying(s);
+  };
+
+  const submitOrder = async () => {
+    if (!buying) return;
+    if (!bName.trim() || !bPhone.trim() || !bUtr.trim()) {
+      setBMsg("Naam, phone aur UTR teeno bharo");
+      return;
+    }
+    setBBusy(true);
+    setBMsg("");
+    try {
+      const { data } = await supabase.auth.getSession();
+      const res = await fetch("/api/order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${data.session?.access_token ?? ""}`,
+        },
+        body: JSON.stringify({
+          slug: buying.slug,
+          name: bName,
+          phone: bPhone,
+          utr: bUtr,
+        }),
+      });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error || "Error");
+      setBDone(true);
+    } catch (e) {
+      setBMsg(e instanceof Error ? e.message : "Error");
+    }
+    setBBusy(false);
+  };
+
   const orderCart = () =>
     openWA(
       `Hi, I want to buy these websites:\n${cartItems
@@ -99,6 +167,15 @@ export default function Home() {
     setApplied(n);
     setMenuOpen(false);
   };
+
+  const upiLink = buying
+    ? `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&am=${
+        buying.price
+      }&cu=INR&tn=${encodeURIComponent("Order " + buying.slug)}`
+    : "";
+
+  const inputCls =
+    "w-full rounded-xl border border-yellow-800 bg-black p-3 text-white outline-none";
 
   return (
     <main
@@ -373,11 +450,100 @@ export default function Home() {
         onOrder={orderCart}
       />
 
-      {toast && (
-        <div className="fixed bottom-28 left-1/2 z-[70] -translate-x-1/2 rounded-full bg-zinc-100 px-6 py-3 text-sm font-semibold text-black shadow-lg">
-          {toast}
-        </div>
-      )}
-    </main>
-  );
-      }
+      {buying && (
+        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/80 sm:items-center">
+          <div className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-3xl border border-yellow-700/50 bg-zinc-950 p-6 sm:rounded-3xl">
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="text-xl font-bold text-yellow-200">
+                {buying.name}
+              </h2>
+              <button
+                onClick={() => setBuying(null)}
+                className="text-2xl leading-none text-yellow-400"
+                aria-label="Close"
+              >
+                ×
+              </button>
+            </div>
+
+            {bDone ? (
+              <div className="mt-6 text-center">
+                <div className="text-5xl">✅</div>
+                <p className="mt-4 text-lg font-semibold text-green-400">
+                  Order mil gaya!
+                </p>
+                <p className="mt-2 text-sm text-zinc-400">
+                  Payment check hone ke baad ZIP aapko My Orders mein milegi.
+                </p>
+                <a
+                  href="/orders"
+                  className="mt-6 inline-block rounded-xl bg-gradient-to-r from-yellow-700 via-yellow-300 to-yellow-600 px-6 py-3 font-bold text-black"
+                >
+                  My Orders dekho
+                </a>
+              </div>
+            ) : (
+              <>
+                <p className="mt-1 text-2xl font-bold text-yellow-500">
+                  {inr(buying.price)}
+                </p>
+
+                <div className="mt-5 flex flex-col items-center rounded-2xl border border-yellow-700/40 bg-black p-4">
+                  <div className="rounded-xl bg-black p-2">
+                    <QRCodeSVG
+                      value={upiLink}
+                      size={190}
+                      bgColor="#000000"
+                      fgColor="#e6c35c"
+                      level="M"
+                      marginSize={2}
+                    />
+                  </div>
+                  <p className="mt-3 text-sm text-zinc-400">
+                    QR scan karke {inr(buying.price)} pay karo
+                  </p>
+                  <p className="mt-1 text-sm text-yellow-200">
+                    UPI ID: <b>{UPI_ID}</b>
+                  </p>
+                  <div className="mt-3 flex gap-3">
+                    <button
+                      onClick={() => {
+                        navigator.clipboard
+                          ?.writeText(UPI_ID)
+                          .then(() => notify("UPI ID copy ho gayi"))
+                          .catch(() => {});
+                      }}
+                      className="rounded-full border border-yellow-700/60 px-4 py-2 text-sm text-yellow-200"
+                    >
+                      Copy UPI ID
+                    </button>
+                    <a
+                      href={upiLink}
+                      className="rounded-full bg-yellow-500 px-4 py-2 text-sm font-bold text-black"
+                    >
+                      UPI App kholo
+                    </a>
+                  </div>
+                </div>
+
+                <div className="mt-5 space-y-3">
+                  <input
+                    className={inputCls}
+                    placeholder="Aapka naam"
+                    value={bName}
+                    onChange={(e) => setBName(e.target.value)}
+                  />
+                  <input
+                    className={inputCls}
+                    placeholder="Phone number"
+                    inputMode="tel"
+                    value={bPhone}
+                    onChange={(e) => setBPhone(e.target.value)}
+                  />
+                  <input
+                    className={inputCls}
+                    placeholder="Payment ke baad UTR / Transaction ID"
+                    value={bUtr}
+                    onChange={(e) => setBUtr(e.target.value)}
+                  />
+  
