@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { createClient } from "@supabase/supabase-js";
 import {
-  WA,
   categories,
   initialFilters,
   inr,
@@ -106,8 +105,6 @@ export default function Home() {
   };
   const toggleCart = (id: number) =>
     setCart((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
-  const openWA = (text: string) =>
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, "_blank");
 
   const buy = async (s: SiteX) => {
     const { data } = await supabase.auth.getSession();
@@ -133,21 +130,27 @@ export default function Home() {
     setBMsg("");
     try {
       const { data } = await supabase.auth.getSession();
-      const res = await fetch("/api/order", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${data.session?.access_token ?? ""}`,
-        },
-        body: JSON.stringify({
-          slug: buying.slug,
-          name: bName,
-          phone: bPhone,
-          utr: bUtr,
-        }),
-      });
-      const j = await res.json();
-      if (!res.ok) throw new Error(j.error || "Error");
+      const isCart = buying.slug === "cart";
+      const slugs = isCart ? cartItems.map((s) => s.slug) : [buying.slug];
+      if (slugs.length === 0) throw new Error("Cart khaali hai");
+      for (const slug of slugs) {
+        const res = await fetch("/api/order", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${data.session?.access_token ?? ""}`,
+          },
+          body: JSON.stringify({
+            slug,
+            name: bName,
+            phone: bPhone,
+            utr: bUtr,
+          }),
+        });
+        const j = await res.json();
+        if (!res.ok) throw new Error(j.error || "Error");
+      }
+      if (isCart) setCart([]);
       setBDone(true);
     } catch (e) {
       setBMsg(e instanceof Error ? e.message : "Error");
@@ -155,12 +158,32 @@ export default function Home() {
     setBBusy(false);
   };
 
-  const orderCart = () =>
-    openWA(
-      `Hi, I want to buy these websites:\n${cartItems
-        .map((s) => `- ${s.name} (${inr(s.price)})`)
-        .join("\n")}\nTotal: ${inr(total)}`
-    );
+  const orderCart = async () => {
+    if (cartItems.length === 0) return;
+    const { data } = await supabase.auth.getSession();
+    if (!data.session) {
+      window.location.href = "/login";
+      return;
+    }
+    setCartOpen(false);
+    setBName("");
+    setBPhone("");
+    setBUtr("");
+    setBMsg("");
+    setBDone(false);
+    setBuying({
+      id: -1,
+      slug: "cart",
+      name: `Cart order (${cartItems.length} websites)`,
+      url: "",
+      category: "Cart",
+      desc: "",
+      price: total,
+      oldPrice: total,
+      light: false,
+    });
+  };
+
   const showCat = (c: string) => {
     const n = { ...initialFilters, cat: c };
     setF(n);
@@ -533,7 +556,7 @@ export default function Home() {
                     value={bName}
                     onChange={(e) => setBName(e.target.value)}
                   />
-                  <input
+                                    <input
                     className={inputCls}
                     placeholder="Phone number"
                     inputMode="tel"
@@ -546,17 +569,16 @@ export default function Home() {
                     value={bUtr}
                     onChange={(e) => setBUtr(e.target.value)}
                   />
-  
                 </div>
 
                 {bMsg && <p className="mt-3 text-sm text-red-400">{bMsg}</p>}
 
                 <button
-                  disabled={bBusy}
                   onClick={submitOrder}
-                  className="mt-5 w-full rounded-xl bg-gradient-to-r from-yellow-700 via-yellow-300 to-yellow-600 p-4 font-bold text-black disabled:opacity-50"
+                  disabled={bBusy}
+                  className="mt-5 h-14 w-full rounded-xl bg-gradient-to-r from-yellow-700 via-yellow-300 to-yellow-600 font-bold text-black disabled:opacity-60"
                 >
-                  {bBusy ? "Please wait..." : "Order Submit Karo"}
+                  {bBusy ? "Bhej raha hu..." : "Order Submit Karo"}
                 </button>
                 <p className="mt-3 text-center text-xs text-zinc-500">
                   Pehle payment karo, phir UTR daalke submit karo.
@@ -568,7 +590,7 @@ export default function Home() {
       )}
 
       {toast && (
-        <div className="fixed bottom-28 left-1/2 z-[90] -translate-x-1/2 rounded-full bg-zinc-100 px-6 py-3 text-sm font-semibold text-black shadow-lg">
+        <div className="fixed bottom-24 left-1/2 z-[90] -translate-x-1/2 rounded-full bg-yellow-500 px-5 py-2 text-sm font-semibold text-black">
           {toast}
         </div>
       )}
