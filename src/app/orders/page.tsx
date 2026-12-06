@@ -56,6 +56,17 @@ export default function OrdersPage() {
     })();
   }, []);
 
+  async function download(id: number) {
+    setErr("");
+    const { data } = await supabase.auth.getSession();
+    const res = await fetch(`/api/delivery?order=${id}`, {
+      headers: { Authorization: `Bearer ${data.session?.access_token ?? ""}` },
+    });
+    const j = await res.json();
+    if (j.url) window.location.href = j.url;
+    else setErr(j.error || "Download error");
+  }
+
   async function logout() {
     await supabase.auth.signOut();
     window.location.href = "/";
@@ -140,14 +151,12 @@ export default function OrdersPage() {
                 UTR: {o.utr || "-"} · {new Date(o.created_at).toLocaleString()}
               </p>
               {o.status === "delivered" && (
-                <a
-                  href={`/api/delivery?order=${o.id}&email=${encodeURIComponent(
-                    email
-                  )}`}
+                <button
+                  onClick={() => download(o.id)}
                   className="mt-4 inline-block rounded-xl bg-gradient-to-r from-yellow-700 via-yellow-300 to-yellow-600 px-5 py-2 font-bold text-black"
                 >
                   Download ZIP
-                </a>
+                </button>
               )}
             </div>
           ))}
