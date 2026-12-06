@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
 
   const { data } = await s
     .from("orders")
-    .select("customer_email,status,delivery_path")
+    .select("customer_email,status,delivery_path,product_slug")
     .eq("id", id)
     .single();
 
@@ -39,7 +39,9 @@ export async function GET(req: NextRequest) {
 
   const { data: signed } = await s.storage
     .from("deliveries")
-    .createSignedUrl(data.delivery_path, 3600, { download: true });
+    .createSignedUrl(data.delivery_path, 3600, {
+      download: `${data.product_slug}.zip`,
+    });
 
   if (!signed) {
     return NextResponse.json({ error: "File error" }, { status: 500 });
