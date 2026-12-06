@@ -547,3 +547,31 @@ export default function Home() {
                     onChange={(e) => setBUtr(e.target.value)}
                   />
   
+                </div>
+
+                {bMsg && <p className="mt-3 text-sm text-red-400">{bMsg}</p>}
+
+                <button
+                  disabled={bBusy}
+                  onClick={submitOrder}
+                  className="mt-5 w-full rounded-xl bg-gradient-to-r from-yellow-700 via-yellow-300 to-yellow-600 p-4 font-bold text-black disabled:opacity-50"
+                >
+                  {bBusy ? "Please wait..." : "Order Submit Karo"}
+                </button>
+                <p className="mt-3 text-center text-xs text-zinc-500">
+                  Pehle payment karo, phir UTR daalke submit karo.
+                </p>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
+      {toast && (
+        <div className="fixed bottom-28 left-1/2 z-[90] -translate-x-1/2 rounded-full bg-zinc-100 px-6 py-3 text-sm font-semibold text-black shadow-lg">
+          {toast}
+        </div>
+      )}
+    </main>
+  );
+}
