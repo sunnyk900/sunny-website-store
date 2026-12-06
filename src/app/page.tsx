@@ -94,6 +94,9 @@ export default function Home() {
 
   const cartItems = sites.filter((s) => cart.includes(s.id));
   const total = cartItems.reduce((sum, s) => sum + s.price, 0);
+  const cats = Array.from(
+    new Set([...categories, ...sites.map((s) => s.category)])
+  );
 
   const notify = (m: string) => {
     setToast(m);
@@ -309,7 +312,7 @@ export default function Home() {
                   className={`${field} appearance-none`}
                 >
                   <option value="All">All categories</option>
-                  {categories.map((c) => (
+                  {cats.map((c) => (
                     <option key={c} value={c}>
                       {c}
                     </option>
@@ -553,10 +556,10 @@ export default function Home() {
                   <input
                     className={inputCls}
                     placeholder="Aapka naam"
-                    value={bName}
+                                        value={bName}
                     onChange={(e) => setBName(e.target.value)}
                   />
-                                    <input
+                  <input
                     className={inputCls}
                     placeholder="Phone number"
                     inputMode="tel"
@@ -565,7 +568,7 @@ export default function Home() {
                   />
                   <input
                     className={inputCls}
-                    placeholder="Payment ke baad UTR / Transaction ID"
+                    placeholder="UTR / Transaction ID"
                     value={bUtr}
                     onChange={(e) => setBUtr(e.target.value)}
                   />
@@ -576,13 +579,10 @@ export default function Home() {
                 <button
                   onClick={submitOrder}
                   disabled={bBusy}
-                  className="mt-5 h-14 w-full rounded-xl bg-gradient-to-r from-yellow-700 via-yellow-300 to-yellow-600 font-bold text-black disabled:opacity-60"
+                  className="mt-5 flex h-14 w-full items-center justify-center rounded-full bg-gradient-to-r from-yellow-600 via-yellow-400 to-yellow-200 font-semibold text-black transition hover:brightness-110 disabled:opacity-60"
                 >
-                  {bBusy ? "Bhej raha hu..." : "Order Submit Karo"}
+                  {bBusy ? "Bhej rahe hain..." : "Order submit karo"}
                 </button>
-                <p className="mt-3 text-center text-xs text-zinc-500">
-                  Pehle payment karo, phir UTR daalke submit karo.
-                </p>
               </>
             )}
           </div>
@@ -590,7 +590,7 @@ export default function Home() {
       )}
 
       {toast && (
-        <div className="fixed bottom-24 left-1/2 z-[90] -translate-x-1/2 rounded-full bg-yellow-500 px-5 py-2 text-sm font-semibold text-black">
+        <div className="fixed bottom-24 left-1/2 z-[90] -translate-x-1/2 rounded-full bg-yellow-500 px-5 py-3 text-sm font-semibold text-black">
           {toast}
         </div>
       )}
